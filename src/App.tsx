@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Sparkles, Globe2, Layers3, MonitorSmartphone, ExternalLink } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Sparkles, Globe2, Layers3, MonitorSmartphone } from 'lucide-react'
 
 const projects = [
   { number: '01', title: 'Hotel Website Concept', category: 'WEB DESIGN · FRONTEND', description: 'A premium hospitality website concept focused on elegant presentation, clear navigation and a refined booking journey.', tags: ['React', 'TypeScript', 'Responsive UI'], style: 'hotel' },
