@@ -1,33 +1,83 @@
 import { useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Layers3, Sparkles, Globe2, MonitorSmartphone } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Sparkles, Globe2, Layers3, MonitorSmartphone, ExternalLink } from 'lucide-react'
 
 const projects = [
- { number:'01', type:'WEB EXPERIENCE', title:'Digital presence, reimagined.', description:'A refined, conversion-focused website concept for a modern hospitality brand.', tags:['React','TypeScript','UI Design'], visual:'hotel' },
- { number:'02', type:'AI + CONTENT SYSTEM', title:'A smarter content workflow.', description:'An AI-assisted SEO content production workflow built around research, structure and quality.', tags:['AI Tools','SEO','Research'], visual:'ai' },
+  { number: '01', title: 'Hotel Website Concept', category: 'WEB DESIGN · FRONTEND', description: 'A premium hospitality website concept focused on elegant presentation, clear navigation and a refined booking journey.', tags: ['React', 'TypeScript', 'Responsive UI'], style: 'hotel' },
+  { number: '02', title: 'AI-powered SEO Content Workflow', category: 'AI · CONTENT SYSTEM', description: 'A structured workflow for research, content planning and SEO-focused production with AI-assisted tools.', tags: ['AI Tools', 'SEO', 'Research'], style: 'ai' },
 ]
 const skills = [
- {name:'Frontend development',detail:'React · TypeScript · HTML · CSS',icon:Code2},
- {name:'Website creation',detail:'Responsive layouts · Landing pages',icon:MonitorSmartphone},
- {name:'AI-powered workflows',detail:'AI coding tools · Prompting · Automation',icon:Sparkles},
- {name:'Digital craft',detail:'UI thinking · SEO · Brand experience',icon:Layers3}
+  { icon: Code2, name: 'Web development', detail: 'HTML · CSS · JavaScript · React' },
+  { icon: MonitorSmartphone, name: 'Responsive websites', detail: 'Landing pages · Business websites' },
+  { icon: Sparkles, name: 'AI tools & workflows', detail: 'AI-assisted building · Prompting' },
+  { icon: Layers3, name: 'Digital experience', detail: 'UI thinking · SEO · Content systems' },
 ]
-export default function App(){
- const [menuOpen,setMenuOpen]=useState(false)
- const close=()=>setMenuOpen(false)
- return <div className="site-shell"><div className="grain" aria-hidden="true"/><header className="topbar">
- <a className="wordmark" href="#home" onClick={close}>Anush<span>.</span></a>
- <nav className={menuOpen?'nav nav-open':'nav'}><a href="#about" onClick={close}>About</a><a href="#work" onClick={close}>Selected work</a><a href="#skills" onClick={close}>Capabilities</a><a href="#contact" onClick={close}>Contact</a></nav>
- <a className="availability" href="mailto:YOUR_EMAIL@example.com"><span className="status-dot"/> Available for projects</a>
- <button className="menu-toggle" aria-label="Toggle navigation" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={22}/>:<Menu size={22}/>}</button></header>
- <main>
- <section className="hero section-wrap" id="home"><div className="hero-kicker"><span className="eyebrow-line"/> INDEPENDENT DEVELOPER & DIGITAL CREATOR <span className="hero-year">CHENNAI, IN · 2027</span></div>
- <div className="hero-copy"><h1>Building digital<br/>experiences with <em>intent.</em></h1><div className="hero-aside"><p>I’m Anush — a developer exploring the intersection of thoughtful design, modern web technology and AI.</p><a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight size={25}/></a></div></div>
- <div className="hero-bottom"><span>DESIGN MINDED. TECH CURIOUS.</span><span className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></span></div>
- <div className="hero-art" aria-hidden="true"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-core"><span>Anush</span><i>✳</i></div><span className="art-coordinate">13°04' N<br/>80°16' E</span><span className="art-label">IDEAS INTO<br/>INTERFACES</span></div></section>
- <section className="intro section-wrap" id="about"><div className="section-label"><span>01 / THE INTRODUCTION</span><span>ABOUT</span></div><div className="intro-grid"><h2>Curious by nature.<br/><em>Builder</em> by choice.</h2><div className="intro-text"><p className="large-copy">I enjoy turning ideas into useful, well-crafted digital experiences.</p><p>Currently pursuing Computer Science and Engineering, I’m developing my skills in frontend development, website creation and AI-assisted workflows. I care about clarity, details and making technology feel approachable.</p><a className="text-link" href="#contact">A little more about what I do <ArrowUpRight size={16}/></a></div></div></section>
- <section className="work section-wrap" id="work"><div className="section-label"><span>02 / SELECTED WORK</span><span>EXPLORATIONS & PROJECTS</span></div><div className="section-heading"><h2>Made with<br/><em>purpose.</em></h2><p>A few directions I’ve explored across websites, AI workflows and brand experiences.</p></div><div className="project-list">{projects.map(p=><article className="project" key={p.number}><div className={'project-visual visual-'+p.visual}>{p.visual==='hotel'?<div className="hotel-card"><span>THE</span><strong>MONROE<br/><i>HOUSE</i></strong><small>AN ADDRESS TO REMEMBER</small></div>:p.visual==='ai'?<div className="ai-card"><Sparkles size={27}/><span>RESEARCH</span><b>→</b><span>CREATE</span><b>→</b><span>REFINE</span><div className="ai-grid"/></div>:<div className="brand-card"><span>BUILD</span><i>WITH INTENT</i><small>IDEAS INTO EXPERIENCES</small></div>}<span className="visual-index">{p.number} — CONCEPT</span></div><div className="project-info"><div className="project-meta"><span>{p.number}</span><span>{p.type}</span></div><h3>{p.title}</h3><p>{p.description}</p><div className="tag-row">{p.tags.map(t=><span key={t}>{t}</span>)}</div><a className="project-link" href="#contact" aria-label={'Discuss '+p.title}><ArrowUpRight size={21}/></a></div></article>)}</div><p className="project-note">Selected concepts and explorations. Replace these with live projects as they launch.</p></section>
- <section className="capabilities section-wrap" id="skills"><div className="section-label"><span>03 / WHAT I BRING</span><span>CAPABILITIES</span></div><div className="cap-grid"><div><h2>Good work lives<br/>at the meeting point<br/>of <em>many skills.</em></h2><p className="cap-intro">A growing toolkit, guided by curiosity and a willingness to learn by building.</p></div><div className="skill-list">{skills.map(({name,detail,icon:Icon},i)=><div className="skill" key={name}><span className="skill-number">0{i+1}</span><Icon size={21} strokeWidth={1.5}/><div><h3>{name}</h3><p>{detail}</p></div><ArrowUpRight className="skill-arrow" size={17}/></div>)}</div></div></section>
- <section className="approach section-wrap"><div className="section-label"><span>04 / HOW I WORK</span><span>THE APPROACH</span></div><div className="approach-grid"><h2>Less noise.<br/><em>More meaning.</em></h2><div className="approach-steps"><div><span>01</span><h3>Understand</h3><p>Start with the problem, the people and the purpose behind the idea.</p></div><div><span>02</span><h3>Build</h3><p>Choose the right tools and turn the direction into a working experience.</p></div><div><span>03</span><h3>Refine</h3><p>Test the details, improve what matters and keep learning along the way.</p></div></div></div></section>
- <section className="contact section-wrap" id="contact"><div className="section-label"><span>05 / HAVE AN IDEA?</span><span>LET’S CONNECT</span></div><div className="contact-content"><p className="contact-kicker">GOOD THINGS START WITH A CONVERSATION.</p><h2>Have a project<br/>in <em>mind?</em></h2><a className="contact-button" href="mailto:YOUR_EMAIL@example.com?subject=Project%20Enquiry">Tell me about it <ArrowUpRight size={19}/></a></div><div className="contact-foot"><span>Open to collaborations, freelance projects and learning opportunities.</span><span><Globe2 size={15}/> Based in Chennai, India</span></div></section>
- </main><footer className="footer section-wrap"><a className="wordmark" href="#home">Anush<span>.</span></a><span>© 2027 ANUSH. MADE WITH INTENTION.</span><div className="socials"><a href="https://github.com/Anush14047" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17}/></a><a href="https://linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="mailto:YOUR_EMAIL@example.com" aria-label="Email"><Mail size={17}/></a></div></footer></div>
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const close = () => setMenuOpen(false)
+  return <div className="portfolio">
+    <div className="ambient ambient-one" /><div className="ambient ambient-two" />
+    <header className="navbar wrap">
+      <a className="brand" href="#home" onClick={close}>anush<span>.</span></a>
+      <button className="mobile-menu" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+      <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
+        <a href="#work" onClick={close}>Work</a><a href="#about" onClick={close}>About</a><a href="#skills" onClick={close}>Skills</a><a href="#contact" onClick={close}>Contact</a>
+      </nav>
+      <a className="nav-cta" href="mailto:YOUR_EMAIL@example.com">Let's talk <ArrowUpRight size={15}/></a>
+    </header>
+    <main>
+      <section className="hero wrap" id="home">
+        <div className="hero-main">
+          <div className="availability"><span /> AVAILABLE FOR PROJECTS & OPPORTUNITIES</div>
+          <p className="hero-overline">HELLO, I'M ANUSH — DEVELOPER & CREATOR</p>
+          <h1>Turning ideas<br/>into <span>digital</span><br/>experiences<span className="period">.</span></h1>
+          <div className="hero-bottom">
+            <p>I build thoughtful websites and explore how modern technology and AI can turn ideas into useful experiences.</p>
+            <a className="primary-btn" href="#work">Explore my work <ArrowUpRight size={17}/></a>
+          </div>
+        </div>
+        <div className="hero-side" aria-hidden="true">
+          <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
+          <div className="hero-symbol">A<span>.</span></div>
+          <div className="side-note note-top">DESIGN<br/>× DEVELOPMENT</div><div className="side-note note-bottom">CHENNAI, INDIA<br/>2027</div>
+          <div className="hero-sticker">BUILD<br/>SOMETHING<br/><i>meaningful</i></div>
+        </div>
+        <a href="#about" className="scroll-cue"><span className="scroll-line"/> SCROLL TO EXPLORE <ArrowDown size={13}/></a>
+      </section>
+      <section className="intro wrap" id="about">
+        <div className="section-top"><span>01 / ABOUT ME</span><span>A LITTLE INTRODUCTION</span></div>
+        <div className="intro-grid">
+          <h2>Curious mind.<br/><span>Creative builder.</span></h2>
+          <div className="intro-copy"><p className="intro-lead">I'm a Computer Science and Engineering student with a growing passion for web development, digital products and AI-powered tools.</p><p>I enjoy learning by building — from website concepts and interfaces to practical content workflows. My focus is on creating clear, useful experiences and improving with every project.</p><a className="inline-link" href="#contact">Get to know me <ArrowUpRight size={16}/></a></div>
+        </div>
+      </section>
+      <section className="work wrap" id="work">
+        <div className="section-top"><span>02 / SELECTED WORK</span><span>PROJECTS & EXPLORATIONS</span></div>
+        <div className="work-heading"><h2>Things I've<br/><span>been building.</span></h2><p>A selection of concepts and workflows that reflect what I'm learning and creating.</p></div>
+        <div className="project-grid">{projects.map(p => <article className="project-card" key={p.number}>
+          <div className={'project-art '+p.style}>
+            {p.style === 'hotel' ? <div className="hotel-art"><small>THE</small><strong>MONROE<br/><i>HOUSE</i></strong><span>AN ADDRESS TO REMEMBER</span></div> : <div className="workflow-art"><div className="workflow-icon"><Sparkles size={27}/></div><div className="workflow-steps"><span>RESEARCH</span><b>→</b><span>CREATE</span><b>→</b><span>REFINE</span></div><div className="workflow-glow"/></div>}
+            <span className="project-index">{p.number} / CONCEPT</span>
+          </div>
+          <div className="project-details"><div className="project-category">{p.category}</div><div className="project-title-row"><h3>{p.title}</h3><a href="#contact" aria-label={'Ask about '+p.title}><ArrowUpRight size={19}/></a></div><p>{p.description}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div></div>
+        </article>)}</div>
+        <p className="project-disclaimer">Concept work and explorations — live demos and repositories will be added as projects are published.</p>
+      </section>
+      <section className="skills wrap" id="skills">
+        <div className="section-top"><span>03 / MY TOOLKIT</span><span>SKILLS & INTERESTS</span></div>
+        <div className="skills-grid"><div><h2>Learning.<br/><span>Making.</span><br/>Improving.</h2><p className="skills-desc">A growing set of skills shaped by curiosity, experimentation and hands-on projects.</p></div>
+          <div className="skill-cards">{skills.map(({icon: Icon, name, detail}, i) => <div className="skill-card" key={name}><span className="skill-num">0{i+1}</span><div className="skill-icon"><Icon size={20}/></div><div><h3>{name}</h3><p>{detail}</p></div><ArrowUpRight className="skill-arrow" size={17}/></div>)}</div>
+        </div>
+      </section>
+      <section className="approach wrap">
+        <div className="section-top"><span>04 / MY APPROACH</span><span>FROM IDEA TO OUTCOME</span></div>
+        <div className="approach-grid"><h2>Make it clear.<br/><span>Make it useful.</span></h2><div className="approach-list"><div><b>01</b><section><h3>Understand</h3><p>Start with the goal, the audience and the problem worth solving.</p></section></div><div><b>02</b><section><h3>Create</h3><p>Shape the idea into a clear experience using the right tools.</p></section></div><div><b>03</b><section><h3>Improve</h3><p>Test, refine and keep learning from what works.</p></section></div></div></div>
+      </section>
+      <section className="contact wrap" id="contact">
+        <div className="section-top"><span>05 / GET IN TOUCH</span><span>HAVE SOMETHING IN MIND?</span></div>
+        <div className="contact-panel"><div className="contact-orb"/><p>LET'S CREATE SOMETHING GOOD</p><h2>Have an idea?<br/><span>Let's build it.</span></h2><a className="primary-btn" href="mailto:YOUR_EMAIL@example.com?subject=Let's%20work%20together">Start a conversation <ArrowUpRight size={17}/></a></div>
+        <div className="contact-meta"><span>Open to collaborations, freelance projects and learning opportunities.</span><span><Globe2 size={15}/> Chennai, India</span></div>
+      </section>
+    </main>
+    <footer className="footer wrap"><a className="brand" href="#home">anush<span>.</span></a><span>© 2027 ANUSH. BUILT WITH CURIOSITY.</span><div className="social-links"><a href="https://github.com/Anush14047" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17}/></a><a href="https://linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="mailto:YOUR_EMAIL@example.com" aria-label="Email"><Mail size={17}/></a></div></footer>
+  </div>
 }
