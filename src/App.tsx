@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Camera, CircleDot, Code2, Sparkles, Globe2, Layers3, MonitorSmartphone, UserRound } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Sparkles, Globe2, Layers3, MonitorSmartphone, UserRound } from 'lucide-react'
 
 const projects = [
   { number: '01', title: 'Hotel Website Concept', category: 'WEB DESIGN · FRONTEND', description: 'A premium hospitality website concept focused on elegant presentation, clear navigation and a refined booking journey.', tags: ['React', 'TypeScript', 'Responsive UI'], style: 'hotel' },
@@ -22,7 +22,7 @@ export default function App() {
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
         <a href="#about" onClick={close}>About</a><a href="#skills" onClick={close}>Skills</a><a href="#dashboard" onClick={close}>Dashboard</a><a href="#contact" onClick={close}>Contact</a>
       </nav>
-      <div className="nav-icons"><a href="https://github.com/Anush14047" target="_blank" rel="noreferrer" aria-label="GitHub"><Camera size={17}/></a><a href="https://linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><CircleDot size={17}/></a><a href="mailto:YOUR_EMAIL@example.com" aria-label="Email"><Mail size={18}/></a></div>
+      <div className="nav-icons"><a href="https://github.com/Anush14047" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17}/></a><a href="https://linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="mailto:YOUR_EMAIL@example.com" aria-label="Email"><Mail size={18}/></a></div>
     </header>
     <main>
       <section className="hero wrap">
